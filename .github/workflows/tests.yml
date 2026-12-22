@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"   # scikit-learn 1.10 needs Python 3.12+
           cache: pip
       - name: Install dependencies (CPU-only PyTorch to keep it fast)
         run: |

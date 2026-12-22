@@ -5,7 +5,7 @@ Follow these steps in order. Each one says how to check that it worked. If somet
 ## 0. Install the tools (once)
 
 - **VS Code**, with these extensions (`Ctrl+Shift+X`): **Python**, **Python Debugger**, **Jupyter**. When you open the project, VS Code offers to install them for you.
-- **Python 3.11 or 3.12.** On Windows, tick **"Add python.exe to PATH"** in the installer.
+- **Python 3.12 or newer** (scikit-learn 1.10 doesn't support 3.11). On Windows, tick **"Add python.exe to PATH"** in the installer.
 - **Git.**
 
 Check in a terminal: `python --version` and `git --version` should both print a version.

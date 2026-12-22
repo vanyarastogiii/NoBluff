@@ -2,7 +2,7 @@
 name = "nobluff"
 version = "1.0.0"
 description = "A scikit-learn assistant that cites every answer and catches made-up APIs (RAG)"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
