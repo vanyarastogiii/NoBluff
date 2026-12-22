@@ -1,0 +1,22 @@
+# --- search and models ---
+sentence-transformers>=3.0     # embedding model + cross-encoder re-ranker (installs PyTorch)
+chromadb>=1.0                  # vector database, stored on disk
+bm25s>=0.2                     # keyword search
+huggingface_hub>=0.24          # model downloads, optional index hosting
+
+# --- the library NoBluff answers about: keep in sync with SKLEARN_VERSION in .env ---
+scikit-learn==1.10.0
+
+# --- data collection ---
+httpx>=0.27
+tqdm>=4.66
+
+# --- settings and LLM ---
+pydantic-settings>=2.2
+openai>=1.40                   # client for any OpenAI-compatible API (Groq, OpenRouter, Gemini)
+pyyaml>=6.0
+
+# --- backend and UI ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+streamlit>=1.50

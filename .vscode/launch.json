@@ -1,0 +1,85 @@
+{
+  // Run and Debug panel (Ctrl+Shift+D): pick a configuration and press F5.
+  // Numbered ones are the one-time setup steps, in order.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "▶ Start NoBluff (run.py)",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run.py",
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    },
+    {
+      "name": "1. Download scikit-learn source",
+      "type": "debugpy", "request": "launch", "module": "ingest.fetch_sklearn",
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    },
+    {
+      "name": "2. Fetch GitHub issues (needs GITHUB_TOKEN)",
+      "type": "debugpy", "request": "launch", "module": "ingest.issues",
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    },
+    {
+      "name": "3. Build index",
+      "type": "debugpy", "request": "launch", "module": "ingest.build_index",
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    },
+    {
+      "name": "Backend (FastAPI)",
+      "type": "debugpy", "request": "launch", "module": "uvicorn", "args": ["app.api:app", "--port", "8000"],
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    },
+    {
+      "name": "Chat UI (Streamlit)",
+      "type": "debugpy", "request": "launch", "module": "streamlit", "args": ["run", "ui/streamlit_app.py"],
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    },
+    {
+      "name": "Ask from the terminal",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/scripts/cli.py",
+      "args": ["ask", "${input:question}"],
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    },
+    {
+      "name": "Evaluate: retrieval only (free)",
+      "type": "debugpy", "request": "launch", "module": "eval.run_eval", "args": ["--retrieval-only"],
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    },
+    {
+      "name": "Evaluate: quick test (5 questions)",
+      "type": "debugpy", "request": "launch", "module": "eval.run_eval", "args": ["--limit", "5", "--only", "llm_only,nobluff"],
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    },
+    {
+      "name": "Evaluate: all experiments",
+      "type": "debugpy", "request": "launch", "module": "eval.run_eval",
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    },
+    {
+      "name": "Test set: fetch Stack Overflow questions",
+      "type": "debugpy", "request": "launch", "module": "eval.stackoverflow", "args": ["fetch", "--n", "500"],
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    },
+    {
+      "name": "Test set: review Stack Overflow questions",
+      "type": "debugpy", "request": "launch", "module": "eval.stackoverflow", "args": ["review"],
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    },
+    {
+      "name": "Test set: export 👎 answers for review",
+      "type": "debugpy", "request": "launch", "module": "eval.export_feedback",
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    },
+    {
+      "name": "Test set: validate",
+      "type": "debugpy", "request": "launch", "module": "eval.validate_dataset", "args": ["eval/datasets/handwritten.jsonl"],
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    { "name": "▶ Run NoBluff (backend + UI)", "configurations": ["Backend (FastAPI)", "Chat UI (Streamlit)"], "stopAll": true }
+  ],
+  "inputs": [
+    { "id": "question", "type": "promptString", "description": "Your scikit-learn question",
+      "default": "What is the default number of trees in RandomForestClassifier?" }
+  ]
+}

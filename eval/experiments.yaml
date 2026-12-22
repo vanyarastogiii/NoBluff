@@ -1,0 +1,64 @@
+# Each experiment = your .env settings + these overrides. Any field in app/config.py can be set.
+# Run a subset with:  python -m eval.run_eval --only llm_only,nobluff
+#
+# Experiments that need a different index (fixed chunks, another embedding model) build it
+# automatically the first time, which takes a while for embeddings.
+
+experiments:
+  - name: llm_only
+    description: Baseline. The same LLM answering from memory, no retrieval ("why not just ChatGPT?")
+    retrieval_mode: none
+    use_checker: false
+    check_question: false
+
+  - name: bm25
+    description: Keyword search only
+    retrieval_mode: bm25
+    use_reranker: false
+    use_checker: false
+
+  - name: dense
+    description: Embedding (meaning) search only
+    retrieval_mode: dense
+    use_reranker: false
+    use_checker: false
+
+  - name: hybrid
+    description: Keyword + embedding search merged with reciprocal rank fusion
+    retrieval_mode: hybrid
+    use_reranker: false
+    use_checker: false
+
+  - name: hybrid_rerank
+    description: Hybrid search + cross-encoder re-ranking, checker off
+    retrieval_mode: hybrid
+    use_reranker: true
+    use_checker: false
+
+  - name: nobluff
+    description: Everything on - hybrid search, re-ranking, made-up API checker
+    retrieval_mode: hybrid
+    use_reranker: true
+    use_checker: true
+    check_question: true
+
+  - name: nobluff_expand
+    description: Full NoBluff plus query expansion - the LLM suggests API names to add to the search
+    retrieval_mode: hybrid
+    use_reranker: true
+    use_checker: true
+    query_expansion: true
+
+  - name: fixed_chunks
+    description: Full NoBluff, but with naive 300-word chunks instead of structure-aware ones
+    chunking: fixed
+    retrieval_mode: hybrid
+    use_reranker: true
+    use_checker: true
+
+  # Optional (downloads a ~600 MB code embedding model and re-embeds everything):
+  # - name: code_embeddings
+  #   description: Full NoBluff with an embedding model trained on code
+  #   embedding_model: jinaai/jina-embeddings-v2-base-code
+  #   embedding_trust_remote_code: true
+  #   query_prefix: ""

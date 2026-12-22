@@ -1,0 +1,15 @@
+.env
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.ipynb_checkpoints
+data/raw
+data/cache
+data/*.db
+eval/results
+notebooks
+tests
+docs

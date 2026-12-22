@@ -1,0 +1,18 @@
+# Local run with Docker:  docker compose up --build   ->  UI http://localhost:8501, API http://localhost:8000/docs
+# Build the index on your machine first (python -m ingest.build_index); it's mounted from ./data.
+services:
+  api:
+    build: .
+    image: nobluff:latest
+    command: uvicorn app.api:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes: ["./data:/app/data"]
+  ui:
+    build: .
+    image: nobluff:latest
+    command: streamlit run ui/streamlit_app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    environment:
+      API_URL: http://api:8000
+    ports: ["8501:8501"]
+    depends_on: [api]

@@ -1,0 +1,3 @@
+-r requirements.txt
+pytest>=8.0
+ipykernel>=6.29    # run the notebook in VS Code

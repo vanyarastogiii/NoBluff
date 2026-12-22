@@ -1,0 +1,24 @@
+# secrets
+.env
+
+# downloaded and generated data (rebuild with the ingest scripts)
+data/
+!data/.gitkeep
+
+# evaluation outputs (keep the summary you publish by copying it into the README)
+eval/results/*
+!eval/results/.gitkeep
+eval/datasets/so_candidates.jsonl
+eval/datasets/.so_reviewed.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# os
+.DS_Store
+Thumbs.db
